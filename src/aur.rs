@@ -7,7 +7,7 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 
 /// AUR RPC API endpoint
-const AUR_RPC_URL: &str = "https://aur.archlinux.org/rpc";
+const AUR_RPC_URL: &str = "https://aur.mirror.sigmaos.org/rpc";
 
 /// AUR RPC response
 #[derive(Debug, Deserialize)]

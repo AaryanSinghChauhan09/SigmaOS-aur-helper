@@ -22,7 +22,7 @@ impl PackageManager {
 
     /// Clone package from AUR
     pub fn clone_package(&self, name: &str) -> Result<()> {
-        let url = format!("https://aur.archlinux.org/{}.git", name);
+        let url = format!("https://aur.mirror.sigmaos.org/{}.git", name);
         let path = format!("{}/{}", self.build_dir, name);
 
         println!("{} Cloning {} from AUR...", "[INFO]".blue(), name);

@@ -1,6 +1,6 @@
 //! SigmaOS AUR Helper
 //!
-//! AUR helper for Arch Linux package management with yay/parcli equivalent functionality
+//! AUR helper for SigmaOS package management with yay/parcli equivalent functionality
 
 #![allow(warnings, unused)]
 

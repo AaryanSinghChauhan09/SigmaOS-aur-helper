@@ -1,6 +1,6 @@
 //! SigmaOS AUR Helper - Main entry point
 //!
-//! AUR helper for Arch Linux package management
+//! AUR helper for SigmaOS package management
 
 use sigmaos_aur_helper::cli;
 

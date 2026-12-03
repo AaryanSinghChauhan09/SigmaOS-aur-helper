@@ -9,10 +9,10 @@ use colored::Colorize;
 use crate::aur::AurClient;
 use crate::package::PackageManager;
 
-/// SigmaOS AUR Helper - AUR package management for Arch Linux
+/// SigmaOS AUR Helper - AUR package management for SigmaOS
 #[derive(Parser)]
 #[command(name = "sigmaos-aur")]
-#[command(about = "AUR helper for Arch Linux package management", long_about = None)]
+#[command(about = "AUR helper for SigmaOS package management", long_about = None)]
 struct Cli {
     /// Build directory for AUR packages
     #[arg(short, long, default_value = "/tmp/sigmaos-aur")]
