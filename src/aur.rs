@@ -87,11 +87,10 @@ impl AurClient {
             return Ok(vec![]);
         }
 
-        let args = names.join("&arg[]=");
         let url = format!(
-            "{}?v=5&type=multiinfo&arg[]={}",
+            "{}?v=5&type=multiinfo&{}",
             AUR_RPC_URL,
-            urlencoding::encode(&args)
+            multiinfo_query(names)
         );
 
         let response: AurResponse<AurPackage> = self.client.get(&url).send().await?.json().await?;
@@ -104,8 +103,33 @@ impl AurClient {
     }
 }
 
+/// Build the `arg[]=` query string for a multiinfo request.
+fn multiinfo_query(names: &[String]) -> String {
+    names
+        .iter()
+        .map(|n| format!("arg[]={}", urlencoding::encode(n)))
+        .collect::<Vec<_>>()
+        .join("&")
+}
+
 impl Default for AurClient {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_multiinfo_query_encodes_each_arg() {
+        let q = multiinfo_query(&["foo".into(), "bar baz".into()]);
+        assert_eq!(q, "arg[]=foo&arg[]=bar%20baz");
+    }
+
+    #[test]
+    fn test_multiinfo_empty() {
+        assert_eq!(multiinfo_query(&[]), "");
     }
 }

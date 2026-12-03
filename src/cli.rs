@@ -101,7 +101,8 @@ async fn cmd_search(client: &AurClient, query: &str) -> Result<()> {
 
     println!("\n{} Results:", "[SUCCESS]".green());
     for pkg in results {
-        println!("  {} {} - {}", 
+        println!(
+            "  {} {} - {}",
             pkg.name.cyan(),
             pkg.version.yellow(),
             pkg.description
@@ -119,17 +120,20 @@ async fn cmd_info(client: &AurClient, name: &str) -> Result<()> {
         println!("\n{} {}", "[SUCCESS]".green(), pkg.name.cyan());
         println!("  Version: {}", pkg.version.yellow());
         println!("  Description: {}", pkg.description);
-        println!("  Maintainer: {}", pkg.maintainer.as_deref().unwrap_or("Orphan"));
+        println!(
+            "  Maintainer: {}",
+            pkg.maintainer.as_deref().unwrap_or("Orphan")
+        );
         println!("  Popularity: {:.2}", pkg.popularity);
-        
+
         if let Some(url) = &pkg.url {
             println!("  URL: {}", url);
         }
-        
+
         if let Some(deps) = &pkg.depends {
             println!("  Depends: {}", deps.join(", "));
         }
-        
+
         if let Some(makedeps) = &pkg.makedepends {
             println!("  Make Depends: {}", makedeps.join(", "));
         }
@@ -168,11 +172,11 @@ fn cmd_remove(pkg_manager: &PackageManager, name: &str) -> Result<()> {
 /// Update command
 async fn cmd_update(client: &AurClient, pkg_manager: &PackageManager) -> Result<()> {
     println!("{} Checking for AUR updates...", "[INFO]".blue());
-    
+
     // This would check installed AUR packages and update them
     // For now, just a placeholder
     println!("{} Update functionality coming soon", "[WARN]".yellow());
-    
+
     Ok(())
 }
 

@@ -27,9 +27,7 @@ impl PackageManager {
 
         println!("{} Cloning {} from AUR...", "[INFO]".blue(), name);
 
-        let status = Command::new("git")
-            .args(["clone", &url, &path])
-            .status()?;
+        let status = Command::new("git").args(["clone", &url, &path]).status()?;
 
         if !status.success() {
             anyhow::bail!("Failed to clone package: {}", name);
