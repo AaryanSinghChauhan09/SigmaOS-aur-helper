@@ -6,8 +6,14 @@ use anyhow::Result;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
 
-/// AUR RPC API endpoint
-const AUR_RPC_URL: &str = "https://aur.mirror.sigmaos.org/rpc";
+/// Default AUR RPC endpoint (upstream). Override with `SIGMAOS_AUR_RPC`
+/// (e.g. a SigmaOS mirror) without rebuilding.
+pub const DEFAULT_RPC_URL: &str = "https://aur.archlinux.org/rpc";
+
+/// Resolve the RPC endpoint: env override > default.
+pub fn rpc_url() -> String {
+    std::env::var("SIGMAOS_AUR_RPC").unwrap_or_else(|_| DEFAULT_RPC_URL.to_string())
+}
 
 /// AUR RPC response
 #[derive(Debug, Deserialize)]
@@ -37,6 +43,7 @@ pub struct AurPackage {
 /// AUR RPC client
 pub struct AurClient {
     client: Client,
+    rpc_url: String,
 }
 
 impl AurClient {
@@ -44,6 +51,15 @@ impl AurClient {
     pub fn new() -> Self {
         Self {
             client: Client::new(),
+            rpc_url: rpc_url(),
+        }
+    }
+
+    /// Client bound to a specific RPC endpoint (tests/mirrors).
+    pub fn with_url(rpc_url: impl Into<String>) -> Self {
+        Self {
+            client: Client::new(),
+            rpc_url: rpc_url.into(),
         }
     }
 
@@ -51,7 +67,7 @@ impl AurClient {
     pub async fn search(&self, query: &str) -> Result<Vec<AurPackage>> {
         let url = format!(
             "{}?v=5&type=search&arg={}",
-            AUR_RPC_URL,
+            self.rpc_url,
             urlencoding::encode(query)
         );
 
@@ -68,7 +84,7 @@ impl AurClient {
     pub async fn info(&self, name: &str) -> Result<Option<AurPackage>> {
         let url = format!(
             "{}?v=5&type=info&arg={}",
-            AUR_RPC_URL,
+            self.rpc_url,
             urlencoding::encode(name)
         );
 
@@ -89,7 +105,7 @@ impl AurClient {
 
         let url = format!(
             "{}?v=5&type=multiinfo&{}",
-            AUR_RPC_URL,
+            self.rpc_url,
             multiinfo_query(names)
         );
 

@@ -169,14 +169,45 @@ fn cmd_remove(pkg_manager: &PackageManager, name: &str) -> Result<()> {
     Ok(())
 }
 
-/// Update command
+/// Update command: compare installed foreign packages against AUR.
 async fn cmd_update(client: &AurClient, pkg_manager: &PackageManager) -> Result<()> {
+    use crate::package::vercmp;
+    use std::cmp::Ordering;
+
     println!("{} Checking for AUR updates...", "[INFO]".blue());
 
-    // This would check installed AUR packages and update them
-    // For now, just a placeholder
-    println!("{} Update functionality coming soon", "[WARN]".yellow());
+    let foreign = pkg_manager.foreign_packages()?;
+    if foreign.is_empty() {
+        println!("{} No foreign (AUR) packages installed", "[INFO]".blue());
+        return Ok(());
+    }
 
+    let infos = client.multiinfo(&foreign).await?;
+    let mut outdated = Vec::new();
+    for info in &infos {
+        if let Some(installed) = pkg_manager.installed_version(&info.name) {
+            if vercmp(&info.version, &installed) == Ordering::Greater {
+                outdated.push((info.name.clone(), installed, info.version.clone()));
+            }
+        }
+    }
+
+    if outdated.is_empty() {
+        println!(
+            "{} All {} AUR packages are up to date",
+            "[SUCCESS]".green(),
+            foreign.len()
+        );
+    } else {
+        println!(
+            "{} {} update(s) available:",
+            "[WARN]".yellow(),
+            outdated.len()
+        );
+        for (name, old, new) in &outdated {
+            println!("  {} {} -> {}", name.cyan(), old.yellow(), new.green());
+        }
+    }
     Ok(())
 }
 
