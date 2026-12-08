@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS AUR Helper - Main entry point
 //!
 //! AUR helper for SigmaOS package management
