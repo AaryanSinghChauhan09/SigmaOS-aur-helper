@@ -1,6 +1,6 @@
 ---
 name: sigmaos-aur-helper-maintenance
-description: Maintain SigmaOS-aur-helper (system): AUR helper for SigmaOS package management with yay/parcli equivalent functionality
+description: "Maintain SigmaOS-aur-helper (system): AUR helper for SigmaOS package management with yay/parcli equivalent functionality"
 ---
 
 # SigmaOS-aur-helper Maintenance & Parity Skill
