@@ -4,7 +4,7 @@ AUR helper for SigmaOS package management with yay/parcli equivalent functionali
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-aur`, `sigmaos-aur-helper`
 - **Maturity:** Implemented
 - **Language:** rust
 
