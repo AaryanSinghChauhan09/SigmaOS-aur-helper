@@ -7,7 +7,7 @@ description = "AUR helper for SigmaOS package management with yay/parcli equival
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-aur", "sigmaos-aur-helper"]
 depends_on = []
 
 [maturity]
