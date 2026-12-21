@@ -4,7 +4,7 @@ AUR helper for SigmaOS package management with yay/parcli equivalent functionali
 
 ## Overview
 
-`SigmaOS-aur-helper` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-aur-helper` — AUR helper for SigmaOS package management with yay/parcli equivalent functionality. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
