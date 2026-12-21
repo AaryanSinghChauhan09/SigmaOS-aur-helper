@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-aur-helper
 - **Description:** AUR helper for SigmaOS package management with yay/parcli equivalent functionality
-- **Implementation:** Rust crate — 5 source file(s), ~624 LOC
+- **Implementation:** Rust — 6 source file(s), ~634 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(wiki): remove stray .bak migration artifacts (2026-12-20)
