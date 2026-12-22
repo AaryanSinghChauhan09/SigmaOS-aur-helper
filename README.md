@@ -1,22 +1,42 @@
 # SigmaOS-aur-helper
 
-> SigmaOS component: SigmaOS-aur-helper
+> AUR helper for SigmaOS package management — yay/paru-class functionality
 
-## Overview
+Searches, builds, and installs packages from the Arch User Repository
+through SigmaOS's pacman-compatible layer, with dependency resolution and
+local build caching.
 
-This is a component of the SigmaOS operating system ecosystem.
+## Details
 
-## Development
+- **Kind:** binary (`sigmaos-aur`) + library (`sigmaos_aur_helper`)
+- **Language:** Rust
+- **Maturity:** Implemented — compiles and passes AAA unit tests
+- **License:** GPL-3.0-or-later
 
-See [SigmaOS Development Guide](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki/development-guidelines) for general development guidelines.
+## Build & Test
 
-## License
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
 
-MIT OR GPL-2.0 — Free and Open Source Software.
-© SigmaOS Contributors
+## Usage
+
+```sh
+sigmaos-aur <search|info|install|build|clean> [pkg...]
+sigmaos-aur --help
+```
+
+Sources live in `src/aur.rs` (RPC/search), `src/package.rs` (PKGBUILD
+metadata), `src/cli.rs` (command surface).
+
+## What's next
+
+Hardware and runtime integration — see `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
-- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
-- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman)
+- [SigmaOS-pkgbuild](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgbuild)
