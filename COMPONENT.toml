@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "AUR helper for SigmaOS package management with yay/parcli equivalent functionality"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
