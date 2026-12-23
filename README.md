@@ -39,4 +39,4 @@ Hardware and runtime integration — see `COMPONENT.toml`.
 ## See Also
 
 - [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman)
-- [SigmaOS-pkgbuild](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgbuild)
+- [SigmaOS-makepkg](https://github.com/AaryanSinghChauhan09/SigmaOS-makepkg)
